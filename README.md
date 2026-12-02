@@ -7,6 +7,10 @@ Tema WordPress custom per [postsrl.com](https://postsrl.com).
 - `wp-content/themes/postsrl/`: il tema (l'unica cosa da caricare sul server).
 - `docker-compose.yml`, `docker/`: ambiente locale.
 - `.data/`: database e uploads locali (fuori da git).
+- `CHANGELOG.md`: registro delle versioni del tema (`0.x` in sviluppo, `1.0.0` = messa online definitiva).
+
+La home è la pagina "Home" con il template "Home" (`page-templates/home.php`), impostata come
+pagina iniziale; ogni sezione è un file in `template-parts/home/`.
 
 ## Ambiente locale
 

@@ -1,10 +1,49 @@
-# Dati locali (database e uploads) e segreti
-.data/
-.env
-istruzioni.txt
-
-# Strumenti e prove
+# Strumenti e configurazioni locali
+.agents
+.claude
+.vscode
+.idea
+.opencode
 .history
-node_modules/
-.playwright-mcp/
+.playwright-mcp
+.cursor
+.windsurf
+.codex
+.gemini
+.aider*
+*.code-workspace
+CLAUDE.local.md
+
+# Ambiente e credenziali (FTP, database di produzione)
+.env
+.env.*
+!.env.example
+istruzioni.txt
+# override Docker locale
+docker-compose.override.yml
+
+# Dipendenze e build
+node_modules
+vendor
+
+# Dati Docker (database e uploads): WordPress e plugin stanno nel volume post_wp_core
+.data
+
+# WordPress: si versiona solo il tema
+wp-content/*
+!wp-content/themes/
+wp-content/themes/*
+!wp-content/themes/postsrl/
+
+# File vari
+*.log
+*.bkp
 .DS_Store
+Thumbs.db
+desktop.ini
+*.sql
+*.sql.gz
+*.zip
+
+# Note e prompt di lavoro
+ai/

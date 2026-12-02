@@ -1,0 +1,32 @@
+# Changelog
+
+Registro delle versioni del tema PostSrl: la più recente è in cima.
+
+## Versioni
+
+Il progetto usa il [Semantic Versioning](https://semver.org/lang/it/): `MAJOR.MINOR.PATCH`.
+
+- **PATCH** (`0.1.0` → `0.1.1`): correzioni e ritocchi di layout, grafica o CSS che non aggiungono funzionalità.
+- **MINOR** (`0.1.1` → `0.2.0`): nuove pagine, template, sezioni, blocchi o materiali del design (font, logo, immagini).
+- **MAJOR** (`0.x` → `1.0.0`): la `1.0.0` è la messa online definitiva del sito; dopo, solo per cambiamenti che rompono la compatibilità.
+
+Finché la versione è `0.x` il tema è in sviluppo.
+
+## Come aggiungere una voce
+
+Prima di committare aggiungi una voce **in cima**, subito sotto la riga `---`, oppure estendi l'ultima se non è ancora stata committata. Quando cambi versione, aggiorna lo stesso numero anche in `wp-content/themes/postsrl/style.css` (`Version:`).
+
+```
+## [0.2.0] · AAAA-MM-GG · Nome Cognome · branch
+
+- cosa è cambiato (e perché, se non è ovvio)
+```
+
+---
+
+## [0.1.0] · 2026-12-02 · Federico Petrucci · main
+
+- Ambiente locale Docker (WordPress 7.1 su PHP 8.3, MySQL, phpMyAdmin, WP-CLI) con il tema montato dalla repo
+- Tema PostSrl: header, footer, stili, script e logo dal design (`index.html` della cartella figma del cliente)
+- Home: template di pagina "Home" con una sezione per file (hero, chi siamo, cosa facciamo, AI Metrik, metodo, principi, contatti); form contatti via FormSubmit come nel design
+- Prima pubblicazione su Register.it (postsrl.com)

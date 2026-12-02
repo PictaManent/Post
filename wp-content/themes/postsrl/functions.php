@@ -30,9 +30,32 @@ function postsrl_setup() {
 add_action( 'after_setup_theme', 'postsrl_setup' );
 
 /**
- * Stili e script.
+ * Font, stili e script.
  */
 function postsrl_assets() {
-	wp_enqueue_style( 'postsrl', get_stylesheet_uri(), array(), POSTSRL_VERSION );
+	$uri = get_template_directory_uri();
+
+	wp_enqueue_style( 'postsrl-fonts', 'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap', array(), null );
+	wp_enqueue_style( 'postsrl', $uri . '/assets/css/main.css', array( 'postsrl-fonts' ), POSTSRL_VERSION );
+	wp_enqueue_script( 'postsrl', $uri . '/assets/js/main.js', array(), POSTSRL_VERSION, true );
 }
 add_action( 'wp_enqueue_scripts', 'postsrl_assets' );
+
+/**
+ * Preconnect a Google Fonts.
+ *
+ * @param array  $urls          URL per il resource hint.
+ * @param string $relation_type Tipo di hint.
+ * @return array
+ */
+function postsrl_resource_hints( $urls, $relation_type ) {
+	if ( 'preconnect' === $relation_type ) {
+		$urls[] = 'https://fonts.googleapis.com';
+		$urls[] = array(
+			'href'        => 'https://fonts.gstatic.com',
+			'crossorigin' => 'anonymous',
+		);
+	}
+	return $urls;
+}
+add_filter( 'wp_resource_hints', 'postsrl_resource_hints', 10, 2 );
