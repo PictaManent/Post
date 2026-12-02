@@ -23,6 +23,7 @@ docker compose down       # ferma
 
 - Sito: http://localhost:9040 (admin: http://localhost:9040/wp-admin)
 - phpMyAdmin: http://localhost:9041
+- Mailpit (email inviate da WordPress in locale, per esempio dal form contatti): http://localhost:9042
 
 WordPress (core e plugin) sta nel volume Docker `post_wp_core`, che l'immagine riempie al primo
 avvio; dalla repo arrivano solo il tema e `docker/wp-config.php`.

@@ -1,13 +1,11 @@
 /* =========================================================
    CONFIGURAZIONE FORM
-   Le richieste vengono inviate via email a FORM_EMAIL tramite
-   il servizio FormSubmit (formsubmit.co), senza bisogno di server.
-   Al PRIMO invio FormSubmit manda a FORM_EMAIL un'email di
-   attivazione: bisogna cliccare il link di conferma, poi tutte
-   le richieste successive arrivano in casella.
+   Le richieste vanno all'endpoint WordPress del tema
+   (inc/contact-form.php), che le salva in bacheca ("Richieste")
+   e le invia via email. Indirizzi passati da functions.php.
    ========================================================= */
-const FORM_EMAIL = 'marketing@redabissi.com';
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + FORM_EMAIL;
+const FORM_EMAIL = (window.postsrlForm && window.postsrlForm.email) || '';
+const FORM_ENDPOINT = (window.postsrlForm && window.postsrlForm.endpoint) || '';
 
 (function(){
   // Menu mobile
@@ -46,17 +44,26 @@ const FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + FORM_EMAIL;
     var label = submitBtn.firstChild.textContent;
     submitBtn.firstChild.textContent = 'Invio in corso… ';
     var data = new FormData(form);
-    var servizi = data.getAll('servizi');
-    data.delete('servizi');
-    data.set('servizi', servizi.length ? servizi.join(', ') : '-');
-    data.set('privacy', 'Accettata');
-    data.set('_subject', 'Nuova richiesta dal sito POST — ' + data.get('nome'));
-    data.set('_replyto', data.get('email'));
-    data.set('_template', 'table');
-    data.set('_captcha', 'false');
-    fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
-      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status); showSuccess(); }); })
-      .catch(function(){ errorBox.innerHTML = 'Si è verificato un errore nell’invio. Riprova tra poco oppure scrivi a <a href="mailto:' + FORM_EMAIL + '" style="text-decoration:underline">' + FORM_EMAIL + '</a>.'; errorBox.hidden = false; })
+    var payload = {
+      nome: data.get('nome'),
+      azienda: data.get('azienda'),
+      email: data.get('email'),
+      telefono: data.get('telefono'),
+      messaggio: data.get('messaggio'),
+      servizi: data.getAll('servizi'),
+      privacy: form.privacy.checked,
+      _honey: data.get('_honey')
+    };
+    fetch(FORM_ENDPOINT, { method: 'POST', body: JSON.stringify(payload), headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' } })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok || String(j.success) === 'false') { var err = new Error(j.message || r.status); err.userMessage = j.message; throw err; } showSuccess(); }); })
+      .catch(function(err){
+        var msg = (err && err.userMessage) ? err.userMessage + ' ' : 'Si è verificato un errore nell’invio. ';
+        errorBox.innerHTML = '';
+        errorBox.appendChild(document.createTextNode(msg + 'Riprova tra poco oppure scrivi a '));
+        var a = document.createElement('a'); a.href = 'mailto:' + FORM_EMAIL; a.style.textDecoration = 'underline'; a.textContent = FORM_EMAIL;
+        errorBox.appendChild(a); errorBox.appendChild(document.createTextNode('.'));
+        errorBox.hidden = false;
+      })
       .finally(function(){ submitBtn.disabled = false; submitBtn.firstChild.textContent = label; });
   });
 

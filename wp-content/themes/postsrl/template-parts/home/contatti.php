@@ -61,7 +61,7 @@ defined( 'ABSPATH' ) || exit;
           <div class="form-foot full">
             <label class="consent">
               <input type="checkbox" name="privacy" required>
-              <span>Ho letto l’<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei dati. *</span>
+              <span>Ho letto l’<a href="<?php echo esc_url( postsrl_legal_url( 'privacy-policy' ) ); ?>" target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei dati. *</span>
             </label>
             <button class="btn" type="submit">Invia richiesta
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>

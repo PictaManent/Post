@@ -29,15 +29,32 @@ function postsrl_setup() {
 }
 add_action( 'after_setup_theme', 'postsrl_setup' );
 
+require_once __DIR__ . '/inc/legal.php';
+require_once __DIR__ . '/inc/contact-form.php';
+
 /**
- * Font, stili e script.
+ * Font, stili e script. Le pagine legali hanno i loro stili e nessuno script, come nel design.
  */
 function postsrl_assets() {
 	$uri = get_template_directory_uri();
 
 	wp_enqueue_style( 'postsrl-fonts', 'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap', array(), null );
+
+	if ( is_page_template( 'page-templates/legal.php' ) ) {
+		wp_enqueue_style( 'postsrl-legal', $uri . '/assets/css/legal.css', array( 'postsrl-fonts' ), POSTSRL_VERSION );
+		return;
+	}
+
 	wp_enqueue_style( 'postsrl', $uri . '/assets/css/main.css', array( 'postsrl-fonts' ), POSTSRL_VERSION );
 	wp_enqueue_script( 'postsrl', $uri . '/assets/js/main.js', array(), POSTSRL_VERSION, true );
+	wp_localize_script(
+		'postsrl',
+		'postsrlForm',
+		array(
+			'endpoint' => rest_url( 'postsrl/v1/contatti' ),
+			'email'    => postsrl_form_email(),
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', 'postsrl_assets' );
 

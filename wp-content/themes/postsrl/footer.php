@@ -37,7 +37,7 @@ defined( 'ABSPATH' ) || exit;
         <span>Capitale sociale € 10.000,00</span>
       </div>
       <div>
-        <div class="foot-links"><a href="privacy.html">Privacy policy</a><a href="cookie-policy.html">Cookie policy</a></div>
+        <div class="foot-links"><?php postsrl_legal_links(); ?></div>
         <span>© <span id="year">2026</span> Post S.r.l. Tutti i diritti riservati.</span>
       </div>
     </div>

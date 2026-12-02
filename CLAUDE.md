@@ -21,7 +21,7 @@ Bump the version yourself as part of the work, without being asked: MINOR for ne
 ## Commands
 
 ```bash
-docker compose up -d                       # WordPress on http://localhost:9040, phpMyAdmin on :9041
+docker compose up -d                       # WordPress on http://localhost:9040, phpMyAdmin on :9041, Mailpit on :9042
 docker compose run --rm wpcli wp <command> # WP-CLI (Git Bash: prefix MSYS_NO_PATHCONV=1 when passing container paths)
 ```
 
@@ -38,6 +38,7 @@ Register.it hosting (teamblue platform), PHP 8.4, MySQL 8.0, no SSH or WP-CLI. F
 - Page templates live in `page-templates/` (`Template Name:` header). There is deliberately no `front-page.php`: it would override the template chosen for the front page.
 - Home: page "Home" with template "Home" (`page-templates/home.php`), set as static front page, plus one partial per section in `template-parts/home/` (hero, chi-siamo, cosa-facciamo, ai-metrik, metodo, principi, contatti).
 - Assets: `assets/css/main.css` (design CSS; colours are CSS variables in `:root`), `assets/js/main.js` (mobile menu, contact form), `assets/img/`. Poppins from Google Fonts. Enqueued in `functions.php` with the theme version.
-- Contact form: posts to FormSubmit (`FORM_EMAIL` in `assets/js/main.js`), as in the design.
+- Legal pages: template "Testo legale" (`page-templates/legal.php`) with its own `header-legal.php` / `footer-legal.php` and `assets/css/legal.css` (no `main.css`/`main.js` there), as in the design's `privacy.html` / `cookie-policy.html`. Pages `privacy-policy` (WP's privacy page, `wp_page_for_privacy_policy`) and `cookie-policy`; body = page content (a Custom HTML block), falling back to `template-parts/legal/<slug>.html`; subtitle = page excerpt, falling back to the design value (`inc/legal.php`). The 4 privacy PDFs are in `assets/docs/`. Footer links and the form consent link use `postsrl_legal_links()` / `postsrl_legal_url()`. `noindex` on these pages.
+- Contact form: `assets/js/main.js` posts JSON to the REST route `postsrl/v1/contatti` (`inc/contact-form.php`): validation, honeypot `_honey`, max 5 submissions per IP every 10 minutes; each request is saved as a private `postsrl_richiesta` post (wp-admin → "Richieste", column "Email inviata") and mailed with `wp_mail()` to `postsrl_form_email()` (default `marketing@redabissi.com`, override with the `POSTSRL_FORM_EMAIL` constant in `wp-config.php`), Reply-To = the visitor. Production sends through the hosting's PHP mail as `wordpress@postsrl.com` (SPF of postsrl.com includes `spf.webapps.net`). Locally, `docker/mu-plugins/mailpit.php` (mounted only by Docker, never deploy it) routes mail to Mailpit on http://localhost:9042. Fallback if mail ever stops working: Contact Form 7 (user's choice).
 - Texts are still hard-coded from the design: when ACF/SCF fields are introduced, keep the design content as fallback in the theme so pages render identically with the plugin off, and pre-fill the fields with the same content locally and in production.
 - Text domain `postsrl`, PHP function prefix `postsrl_`. Code comments and the README are written in Italian.

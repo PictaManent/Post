@@ -38,8 +38,15 @@ services:
       - './wp-content/themes/postsrl:/var/www/html/wp-content/themes/postsrl'
       - './.data/uploads:/var/www/html/wp-content/uploads'
       - './docker/php.ini:/usr/local/etc/php/conf.d/local.ini:ro'
+      - './docker/mu-plugins:/var/www/html/wp-content/mu-plugins:ro'
     environment:
       WP_LOCAL_URL: http://localhost:9040
+
+  # Casella finta per le email inviate da WordPress: http://localhost:9042
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - 9042:8025
 
   # Solo per i comandi: docker compose run --rm wpcli <comando>
   wpcli:
@@ -53,6 +60,7 @@ services:
       - './docker/wp-config.php:/var/www/html/wp-config.php:ro'
       - './wp-content/themes/postsrl:/var/www/html/wp-content/themes/postsrl'
       - './.data/uploads:/var/www/html/wp-content/uploads'
+      - './docker/mu-plugins:/var/www/html/wp-content/mu-plugins:ro'
     environment:
       WP_LOCAL_URL: http://localhost:9040
 

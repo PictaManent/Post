@@ -1,0 +1,51 @@
+/* Pagine legali (template "Testo legale"): stili del design (privacy.html, cookie-policy.html). */
+:root{--navy:#07090F;--grey:#ECEEF2;--ink:#0F1627;--muted:#475164;--label:#5B6577;--line:rgba(15,22,39,.12);--accent:#3A95E0;--accent-ink:#0E649F;--font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grey);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:clamp(20px,4vw,32px)}
+.header{position:sticky;top:0;z-index:10;background:rgba(7,9,15,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+.nav img{height:26px;width:auto}
+.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:#EEF1F6;text-decoration:none;font-size:14px}
+.back:hover{border-color:#fff}
+.hero{background:var(--navy);color:#EEF1F6;padding-block:clamp(64px,9vw,112px) clamp(48px,7vw,80px)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#8A94A6;margin-bottom:24px}
+.eyebrow span{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero h1{margin:0;font-size:clamp(38px,6vw,80px);line-height:1.04;font-weight:600;letter-spacing:-.035em}
+.hero h1 b{color:var(--accent);font-weight:600}
+.hero p{margin:24px 0 0;color:#B4BCCB;font-size:15px;font-weight:300}
+.doc{padding-block:clamp(56px,8vw,104px)}
+.prose{max-width:780px}
+.prose h2{font-size:clamp(20px,2vw,24px);font-weight:600;letter-spacing:-.01em;margin:56px 0 16px;padding-top:32px;border-top:1px solid var(--line)}
+.prose h2:first-child,.prose .intro+h2{margin-top:0;padding-top:0;border-top:0}
+.prose .intro{font-size:15px;font-style:italic;margin-bottom:48px}
+.prose h3{font-size:17px;font-weight:600;margin:28px 0 10px}
+.prose p,.prose li{font-size:16px;line-height:1.75;font-weight:300;color:var(--muted)}
+.prose p{margin:0 0 16px}
+.prose ul{margin:0 0 16px;padding-left:22px}
+.prose li{margin-bottom:8px}
+.prose strong{font-weight:600;color:var(--ink)}
+.card{background:#F7F8FA;border:1px solid var(--line);border-radius:20px;padding:24px 28px;margin:0 0 16px}
+.card p{margin:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#F7F8FA;margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+th{font-weight:600;color:var(--ink);font-size:13px;letter-spacing:.04em}
+td{color:var(--muted);font-weight:300}
+tr:last-child td{border-bottom:0}
+.footer{background:#05070C;color:#8A94A6;font-size:13px;line-height:1.7}
+.footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;padding-block:40px}
+.footer strong{color:#EEF1F6;font-weight:600}
+.footer a{color:#9AA4B5;text-decoration:none;margin-right:20px}
+.footer a:hover{color:#fff}
+.legal{display:flex;flex-direction:column}
+.prose ul.info-list{list-style:none;margin:32px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.info-list li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:0;padding:22px 26px;background:#F7F8FA;border:1px solid var(--line);border-radius:18px;font-size:17px;font-weight:500;color:var(--ink)}
+.info-list a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#1B6FB5;color:#fff;text-decoration:none;font-size:14px;font-weight:500}
+.info-list a:hover{background:#2280CC}
+.info-list .pdf{font-size:11px;font-weight:600;letter-spacing:.06em;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.18)}
+        <ul class="info-list">

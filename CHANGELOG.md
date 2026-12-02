@@ -24,6 +24,12 @@ Prima di committare aggiungi una voce **in cima**, subito sotto la riga `---`, o
 
 ---
 
+## [0.2.0] · 2026-12-02 · Federico Petrucci · main
+
+- Pagine legali con il template "Testo legale" (header, footer e stili del design): Privacy policy con i link alle 4 informative PDF (`assets/docs/`) e Cookie policy; testo modificabile nell'editor, con quello del design come riserva nel tema; collegate dal footer e dal consenso del form
+- Form contatti gestito da WordPress invece di FormSubmit: endpoint `postsrl/v1/contatti`, ogni richiesta salvata in bacheca ("Richieste") e inviata via email a marketing@redabissi.com (Reply-To del cliente), con anti-spam e limite di invii
+- In locale Mailpit (http://localhost:9042) raccoglie le email inviate da WordPress
+
 ## [0.1.0] · 2026-12-02 · Federico Petrucci · main
 
 - Ambiente locale Docker (WordPress 7.1 su PHP 8.3, MySQL, phpMyAdmin, WP-CLI) con il tema montato dalla repo
