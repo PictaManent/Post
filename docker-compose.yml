@@ -1,0 +1,61 @@
+services:
+  db:
+    image: mysql:5.7
+    platform: linux/x86_64
+    volumes:
+      - './.data/db:/var/lib/mysql'
+    environment:
+      MYSQL_ROOT_PASSWORD: wordpress
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    platform: linux/amd64
+    depends_on:
+      - db
+    ports:
+      - 9041:80
+    environment:
+      PMA_HOST: db
+      PMA_USER: wordpress
+      PMA_PASSWORD: wordpress
+      UPLOAD_LIMIT: 500M
+
+  # Core e plugin stanno nel volume Docker wp_core (leggere migliaia di file PHP da una
+  # cartella di Windows è troppo lento): l'immagine lo riempie da sola al primo avvio.
+  # Dalla repo arrivano solo il tema e la configurazione locale; database e uploads in .data/.
+  wordpress:
+    image: wordpress:php8.3-apache
+    depends_on:
+      - db
+    ports:
+      - 9040:80
+    volumes:
+      - 'wp_core:/var/www/html'
+      - './docker/wp-config.php:/var/www/html/wp-config.php:ro'
+      - './wp-content/themes/postsrl:/var/www/html/wp-content/themes/postsrl'
+      - './.data/uploads:/var/www/html/wp-content/uploads'
+      - './docker/php.ini:/usr/local/etc/php/conf.d/local.ini:ro'
+    environment:
+      WP_LOCAL_URL: http://localhost:9040
+
+  # Solo per i comandi: docker compose run --rm wpcli <comando>
+  wpcli:
+    image: wordpress:cli-php8.3
+    profiles: ['tools']
+    user: '33:33'
+    depends_on:
+      - db
+    volumes:
+      - 'wp_core:/var/www/html'
+      - './docker/wp-config.php:/var/www/html/wp-config.php:ro'
+      - './wp-content/themes/postsrl:/var/www/html/wp-content/themes/postsrl'
+      - './.data/uploads:/var/www/html/wp-content/uploads'
+    environment:
+      WP_LOCAL_URL: http://localhost:9040
+
+volumes:
+  wp_core:
+    name: post_wp_core

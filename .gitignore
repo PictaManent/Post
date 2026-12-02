@@ -1,0 +1,10 @@
+# Dati locali (database e uploads) e segreti
+.data/
+.env
+istruzioni.txt
+
+# Strumenti e prove
+.history
+node_modules/
+.playwright-mcp/
+.DS_Store
