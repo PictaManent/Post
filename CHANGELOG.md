@@ -6,8 +6,8 @@ Registro delle versioni del tema PostSrl: la più recente è in cima.
 
 Il progetto usa il [Semantic Versioning](https://semver.org/lang/it/): `MAJOR.MINOR.PATCH`.
 
-- **PATCH** (`0.1.0` → `0.1.1`): correzioni e ritocchi di layout, grafica o CSS che non aggiungono funzionalità.
-- **MINOR** (`0.1.1` → `0.2.0`): nuove pagine, template, sezioni, blocchi o materiali del design (font, logo, immagini).
+- **PATCH** (`0.1.0` → `0.1.1`): correzioni e modifiche solo di layout, grafica o CSS, compresi i materiali del design (font, logo, immagini, favicon).
+- **MINOR** (`0.1.1` → `0.2.0`): solo per nuove funzionalità (nuove pagine, template, sezioni, funzioni).
 - **MAJOR** (`0.x` → `1.0.0`): la `1.0.0` è la messa online definitiva del sito; dopo, solo per cambiamenti che rompono la compatibilità.
 
 Finché la versione è `0.x` il tema è in sviluppo.
@@ -23,6 +23,10 @@ Prima di committare aggiungi una voce **in cima**, subito sotto la riga `---`, o
 ```
 
 ---
+
+## [0.2.1] · 2026-12-02 · Federico Petrucci · main
+
+- Favicon dalla "P." del logo (P bianca e punto blu su fondo blu notte): `favicon.ico`, icone PNG e icona per iOS in `assets/img/favicon/`; anche `/favicon.ico` rimanda lì finché in WordPress non viene impostata un'Icona del sito
 
 ## [0.2.0] · 2026-12-02 · Federico Petrucci · main
 

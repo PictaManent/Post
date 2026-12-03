@@ -16,7 +16,7 @@ Each developer's AI-related material (personal notes, prompts, work logs, creden
 
 `CHANGELOG.md` is the shared log of theme versions, newest first (Semantic Versioning, `0.x` while in development, `1.0.0` = final site launch). Before a change is committed, add an entry at the top, right below the `---` line (`## [x.y.z] · YYYY-MM-DD · Name Surname · branch`, then high-level bullets in Italian), or extend the top entry if it hasn't been committed yet.
 
-Bump the version yourself as part of the work, without being asked: MINOR for new pages, templates, sections or design materials (fonts, logo, images); PATCH for fixes and layout/CSS tweaks. Bump once per commit-sized batch of work, not once per file. A version bump must update `Version:` in `wp-content/themes/postsrl/style.css` too, so WordPress shows it in Appearance → Themes (it is also the cache-busting version of the theme assets).
+Bump the version yourself as part of the work, without being asked: MINOR only for new functionality (new pages, templates, sections, features); PATCH for fixes and for layout, graphics or CSS-only changes, including design materials (fonts, logo, images, favicon). Bump once per commit-sized batch of work, not once per file. A version bump must update `Version:` in `wp-content/themes/postsrl/style.css` too, so WordPress shows it in Appearance → Themes (it is also the cache-busting version of the theme assets).
 
 ## Commands
 

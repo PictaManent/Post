@@ -76,3 +76,34 @@ function postsrl_resource_hints( $urls, $relation_type ) {
 	return $urls;
 }
 add_filter( 'wp_resource_hints', 'postsrl_resource_hints', 10, 2 );
+
+/**
+ * Favicon dal logo (la "P." in assets/img/favicon/). Se in Aspetto → Personalizza
+ * viene impostata un'Icona del sito, vale quella e queste non vengono stampate.
+ */
+function postsrl_favicon() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	$dir = get_template_directory_uri() . '/assets/img/favicon/';
+	$ver = '?ver=' . POSTSRL_VERSION;
+	printf( '<link rel="icon" href="%s" sizes="48x48">' . "\n", esc_url( $dir . 'favicon.ico' . $ver ) );
+	printf( '<link rel="icon" href="%s" type="image/png" sizes="192x192">' . "\n", esc_url( $dir . 'icon-192.png' . $ver ) );
+	printf( '<link rel="icon" href="%s" type="image/png" sizes="512x512">' . "\n", esc_url( $dir . 'icon-512.png' . $ver ) );
+	printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $dir . 'apple-touch-icon.png' . $ver ) );
+}
+add_action( 'wp_head', 'postsrl_favicon', 5 );
+add_action( 'login_head', 'postsrl_favicon' );
+add_action( 'admin_head', 'postsrl_favicon' );
+
+/**
+ * /favicon.ico: WordPress di suo serve il logo "W"; senza Icona del sito rimanda alla nostra.
+ */
+function postsrl_faviconico() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	wp_safe_redirect( get_template_directory_uri() . '/assets/img/favicon/favicon.ico', 301 );
+	exit;
+}
+add_action( 'do_faviconico', 'postsrl_faviconico', 5 );
